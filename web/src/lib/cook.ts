@@ -340,6 +340,13 @@ function show(i: number) {
   duration = time ? Number(time[1]) * (time[2] === "minutes" ? 60 : 1) : 0;
   tick();
   button("back").disabled = i === 0;
+  if (i < steps.length - 1) {
+    button("next").title = "Next step (↓)";
+    button("next").setAttribute("aria-keyshortcuts", "ArrowDown");
+  } else {
+    button("next").removeAttribute("title");
+    button("next").removeAttribute("aria-keyshortcuts");
+  }
   button("next").textContent =
     i === steps.length - 1 ? "Finish ✓" : "Next step →";
   dialog.querySelectorAll("details").forEach((d) => (d.open = false));
@@ -393,6 +400,34 @@ button("exit").onclick = () => dialog.close();
 dialog.classList.toggle("dark", !!read("dark"));
 button("theme").onclick = () =>
   save("dark", dialog.classList.toggle("dark") ? "1" : "");
+document.addEventListener("keydown", (event) => {
+  if (
+    !dialog.open ||
+    event.defaultPrevented ||
+    event.isComposing ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.metaKey ||
+    event.shiftKey ||
+    (event.key !== "ArrowUp" && event.key !== "ArrowDown")
+  )
+    return;
+  if (
+    event.target instanceof HTMLElement &&
+    (event.target.isContentEditable ||
+      event.target.closest("input, textarea, select"))
+  )
+    return;
+
+  event.preventDefault();
+  if (event.repeat) return;
+  const target = current + (event.key === "ArrowDown" ? 1 : -1);
+  if (!steps[target]) return;
+  show(target);
+  if (el("outline").contains(document.activeElement)) outline[target].focus();
+});
+button("back").title = "Previous step (↑)";
+button("back").setAttribute("aria-keyshortcuts", "ArrowUp");
 button("back").onclick = () => show(current - 1);
 button("next").onclick = () => {
   if (current < steps.length - 1) return show(current + 1);
