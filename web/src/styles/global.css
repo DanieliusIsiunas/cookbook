@@ -382,12 +382,88 @@ dialog {
   white-space: nowrap;
   flex: 1;
 }
-progress {
-  width: 100%;
-  height: 5px;
+#outline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--line);
+  padding: 5px 0;
+  margin-top: 8px;
+  max-height: 32dvh;
+  overflow: auto;
   flex: none;
-  accent-color: var(--olive);
-  margin: 14px 0;
+}
+#outline button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  text-align: left;
+  font-size: clamp(12px, 3.4vw, 15px);
+  color: var(--muted);
+  border-radius: 4px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#outline button:hover {
+  background: color-mix(in srgb, var(--olive) 8%, transparent);
+}
+#outline button[aria-current] {
+  background: color-mix(in srgb, var(--olive) 14%, transparent);
+  color: var(--olive);
+  font-weight: 700;
+}
+#outline span:first-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--olive);
+}
+#outline span:nth-child(2),
+#outline small {
+  display: none;
+}
+@media (min-width: 640px) {
+  #outline span:nth-child(2) {
+    display: inline;
+  }
+  #outline span:nth-child(3) {
+    display: none;
+  }
+}
+@media (min-width: 1000px) {
+  .reader {
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 31% minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    column-gap: 5%;
+  }
+  .reader header {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+  #outline {
+    grid-row: 2 / 4;
+    grid-template-columns: 1fr;
+    align-content: start;
+    max-height: none;
+    border: 0;
+    padding-top: 15px;
+  }
+  #outline button {
+    padding: 14px 10px;
+    gap: 12px;
+  }
+  #outline small {
+    display: inline;
+    margin-left: auto;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .reader footer {
+    grid-column: 2;
+  }
 }
 .scroll {
   overflow: auto;
@@ -421,7 +497,7 @@ blockquote:empty {
   padding-top: 12px;
 }
 .reader .actions {
-  margin-top: 12px;
+  margin-top: 0;
 }
 #next {
   flex: 1;

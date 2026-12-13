@@ -228,7 +228,56 @@ if (scalable) {
   update(portions);
 }
 let current = Number(read("step:" + id)) || 0;
-const progress = document.querySelector("progress")!;
+// Keep the full sequence readable even on narrow screens.
+const shortLabels = pasta
+  ? ["Render", "Whisk", "Boil pasta", "Coat", "Off heat", "Serve"]
+  : lasagna
+    ? [
+        "Preheat",
+        "Soften",
+        "Brown",
+        "Simmer",
+        "Ricotta",
+        "Layer",
+        "Cover",
+        "Uncover",
+        "Rest",
+      ]
+    : cake
+      ? [
+          "Įdaras",
+          "Pienas",
+          "Tryniai",
+          "Sujungti",
+          "Tirštinti",
+          "Sviestas",
+          "Vėsinti",
+          "Surinkti",
+          "Brandinti",
+        ]
+      : [];
+const outline = headings.map((heading, i) => {
+  const jump = document.createElement("button");
+  const number = document.createElement("span");
+  number.textContent = String(i + 1);
+  const title = document.createElement("span");
+  title.textContent = heading || "Step " + (i + 1);
+  const compact = document.createElement("span");
+  compact.textContent = shortLabels[i] || title.textContent;
+  const time = original[i].match(/\b(\d+(?:[-–]\d+)?) (minutes|seconds)\b/);
+  const hint = document.createElement("small");
+  hint.textContent = time
+    ? time[1] + (time[2] === "minutes" ? " min" : " sec")
+    : pasta && i === 2
+      ? "Save water"
+      : pasta && i === 4
+        ? "Off heat"
+        : "";
+  jump.append(number, title, compact, hint);
+  jump.onclick = () => show(i);
+  el("outline").append(jump);
+  return jump;
+});
 const timer = button("timer");
 let end = Number(read("end:" + id)) || 0;
 let duration = 0;
@@ -255,8 +304,10 @@ let interval: number;
 function show(i: number) {
   current = i;
   save("step:" + id, String(i));
-  progress.max = steps.length;
-  progress.value = i + 1;
+  outline.forEach((jump, index) => {
+    if (index === i) jump.setAttribute("aria-current", "step");
+    else jump.removeAttribute("aria-current");
+  });
   el("position").textContent =
     "Step " +
     (i + 1) +
@@ -291,9 +342,6 @@ function show(i: number) {
   button("back").disabled = i === 0;
   button("next").textContent =
     i === steps.length - 1 ? "Finish ✓" : "Next step →";
-  el("preview").textContent = headings[i + 1]
-    ? "Up next · " + headings[i + 1]
-    : "";
   dialog.querySelectorAll("details").forEach((d) => (d.open = false));
   dialog.querySelector(".scroll")!.scrollTop = 0;
 }
