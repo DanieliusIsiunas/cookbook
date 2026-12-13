@@ -1,4 +1,7 @@
 ---
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+import "@fontsource-variable/inter";
 import "../styles/global.css";
 
 interface Props {
@@ -20,30 +23,40 @@ const homeUrl = import.meta.env.BASE_URL;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#171915" />
+    <meta name="theme-color" content="#faf8f1" />
     <link rel="icon" type="image/svg+xml" href={`${homeUrl}favicon.svg`} />
     <title>{pageTitle}</title>
   </head>
   <body>
+    <script>
+      if (import.meta.env.PROD && "serviceWorker" in navigator)
+        navigator.serviceWorker
+          .register(import.meta.env.BASE_URL + "sw.js")
+          .catch(() => console.warn("Offline access unavailable"));
+    </script>
     <header class="site-header">
       <a class="brand" href={homeUrl} aria-label="Chef OS home">
-        <span class="brand-mark" aria-hidden="true">C</span>
-        <span>
-          <strong>Chef OS</strong>
-          <small>Danielius's kitchen</small>
-        </span>
+        <img src={homeUrl + "favicon.svg"} width="48" height="48" alt="" />
+        Chef OS
       </a>
-      <a class="source-link" href="https://github.com/DanieliusIsiunas/cookbook" target="_blank" rel="noreferrer">
-        GitHub source
-        <span aria-hidden="true">↗</span>
-      </a>
+      {title === "Chef OS" ? (
+        <span>Danielius’s kitchen</span>
+      ) : (
+        <a href={homeUrl}>All recipes</a>
+      )}
     </header>
     <main>
       <slot />
     </main>
     <footer class="site-footer">
-      <p>Recipes evolve through cooking, feedback and Git history.</p>
-      <a href="https://github.com/DanieliusIsiunas/cookbook" target="_blank" rel="noreferrer">Open the cookbook repository</a>
+      <p>Danielius’s kitchen</p>
+      <a
+        href="https://github.com/DanieliusIsiunas/cookbook"
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub ↗
+      </a>
     </footer>
   </body>
 </html>

@@ -1,5 +1,11 @@
 # Chef Operating System Changelog
 
+## 2026-12-13 - Cookbook website
+
+- Added responsive recipe browsing, guided cooking, local progress and offline reading.
+- Restricted scaling to reviewed conversions and aligned ingredient and method quantities.
+- Recipe storage, lifecycle and the canonical schema are unchanged.
+
 ## 2026-09-18 - Version 1.1 practical expertise and output contract
 
 - Added Chef Michelinio as the interface identity: expert culinary judgment applied to practical home cooking.
